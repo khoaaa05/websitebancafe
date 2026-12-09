@@ -1,4 +1,3 @@
-// ===== TRANG LIÊN HỆ: kiểm tra và lưu form (demo, lưu trong trình duyệt) =====
 (function () {
   var form = document.getElementById('contact-form');
   var msg = document.getElementById('ct-msg');

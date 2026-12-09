@@ -1,5 +1,3 @@
-// ===== GIỎ HÀNG + THẺ SẢN PHẨM DÙNG CHUNG =====
-// Mỗi dòng trong giỏ lưu: { id, size, sl }. Tên, giá, hình lấy từ mảng ds (js/code.js).
 var KHOA_GIO_HANG = 'giohang_Storage';
 var KHOA_MA_GIAM = 'choncafe_voucher';
 
@@ -12,7 +10,6 @@ function timSanPham(id) {
   return ds.find(function (sp) { return sp.id === Number(id); }) || null;
 }
 
-// Đơn giá theo size (bánh không có size).
 function tinhDonGia(sp, size) {
   if (!sp) return 0;
   return sp.gia + (sp.coSize ? (GIA_SIZE[size] || 0) : 0);
@@ -20,7 +17,6 @@ function tinhDonGia(sp, size) {
 
 var KHOA_DON_HANG = 'choncafe_donhang';
 
-// Đọc giỏ hàng. Dữ liệu cũ (lưu cả object sản phẩm, chưa có size) được chuyển về dạng { id, size, sl }.
 function layGioHang() {
   var data;
   try {
@@ -53,7 +49,6 @@ function capNhatSoLuong() {
   if (o) o.innerText = dem;
 }
 
-// Thêm sản phẩm. Đồ uống mặc định size S nếu không chọn.
 function themSanPham(id, size) {
   var sp = timSanPham(id);
   if (!sp) return false;
@@ -66,7 +61,6 @@ function themSanPham(id, size) {
   return true;
 }
 
-// Thông báo nổi góc màn hình.
 function thongBao(noiDung) {
   var tb = document.getElementById('toast');
   if (!tb) return;
@@ -76,7 +70,6 @@ function thongBao(noiDung) {
   thongBao.hen = setTimeout(function () { tb.hidden = true; }, 2200);
 }
 
-// Thẻ sản phẩm. tuyChon.flash = true để hiện thanh "đã bán".
 function taoTheSanPham(sp, tuyChon) {
   tuyChon = tuyChon || {};
   var href = 'detail.html?id=' + sp.id;
@@ -108,7 +101,6 @@ function veDanhSach(khung, danhSach, tuyChon) {
     : '<p class="pgrid-empty">Không có sản phẩm phù hợp.</p>';
 }
 
-// Nút "+" trên mọi thẻ sản phẩm (gắn một lần cho cả trang).
 document.addEventListener('click', function (e) {
   var nut = e.target.closest('.pcard-add');
   if (!nut) return;
@@ -119,13 +111,11 @@ document.addEventListener('click', function (e) {
   }
 });
 
-// ===== MÃ GIẢM GIÁ =====
 function timMaGiam(ma) {
   ma = String(ma || '').trim().toUpperCase();
   return maGiamGia.find(function (m) { return m.ma === ma; }) || null;
 }
 
-// ===== TRANG GIỎ HÀNG =====
 function hienThiGioHang() {
   var bang = document.getElementById('addCart');
   if (!bang) return;
@@ -153,7 +143,6 @@ function hienThiGioHang() {
   });
   bang.innerHTML = html;
 
-  // Áp mã giảm giá nếu đủ điều kiện
   var maDung = timMaGiam(localStorage.getItem(KHOA_MA_GIAM));
   var giam = 0;
   var thongBaoMa = '';
@@ -195,7 +184,6 @@ function xoaSanPham(i) {
   hienThiGioHang();
 }
 
-// Gợi ý: tối đa 5 sản phẩm chưa có trong giỏ.
 function veGoiY() {
   var khung = document.getElementById('suggest-grid');
   if (!khung) return;
@@ -221,13 +209,11 @@ if (document.getElementById('addCart')) {
     oMa.value = ma.ma;
     hienThiGioHang();
   });
-  // Nhấn Enter trong ô mã cũng áp dụng mã
   oMa.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); document.getElementById('voucher-apply').click(); }
   });
   hienThiGioHang();
 
-  // ===== ĐẶT HÀNG: nhập thông tin giao hàng =====
   var khungDat = document.getElementById('checkout-box');
   var formDat = document.getElementById('checkout-form');
   var msgDat = document.getElementById('checkout-msg');

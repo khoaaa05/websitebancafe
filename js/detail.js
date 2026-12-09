@@ -1,4 +1,3 @@
-// Trang chi tiết sản phẩm: hiển thị, chọn size, thêm giỏ, sản phẩm tương tự.
 (function () {
   var id = Number(new URLSearchParams(window.location.search).get('id'));
   var sp = timSanPham(id);
@@ -26,7 +25,6 @@
       (sp.giaCu ? ' <del>' + dinhDangTien(sp.giaCu + them) + '</del>' : '');
   }
 
-  // Chọn size (chỉ đồ uống)
   var hangSize = document.getElementById('size-row');
   if (sp.coSize) {
     hangSize.querySelectorAll('.size-option').forEach(function (nut) {
@@ -55,7 +53,6 @@
     if (themSanPham(sp.id, sizeChon)) window.location.href = 'cart.html';
   });
 
-  // Sản phẩm tương tự: cùng loại, khác sản phẩm đang xem. Nút "+" thêm thẳng vào giỏ.
   var tuongTu = ds.filter(function (x) { return x.loai === sp.loai && x.id !== sp.id; });
   veDanhSach(document.getElementById('sptt'), tuongTu);
 })();

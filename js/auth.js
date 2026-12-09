@@ -1,5 +1,3 @@
-// ===== ĐĂNG NHẬP / ĐĂNG KÝ (jQuery) - dùng chung cho mọi trang =====
-// Bản demo cho website tĩnh: tài khoản lưu trong localStorage, mật khẩu băm PBKDF2 có muối.
 $(function () {
   const USERS_KEY = "choncafe_users_v1";
   const CURRENT_KEY = "choncafe_current_user";
@@ -73,7 +71,6 @@ $(function () {
     $(".toggle-password").prop("checked", false);
   }
 
-  // Ô "Tài khoản" trên header
   function updateAuthButtons() {
     const activeUser = sessionStorage.getItem(CURRENT_KEY);
     const loggedIn = !!activeUser && (activeUser === "admin" || getUsers().some(u => u.username === activeUser));
@@ -83,7 +80,6 @@ $(function () {
         '<button type="button" id="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>'));
     } else {
       sessionStorage.removeItem(CURRENT_KEY);
-      // Cả ô (icon + chữ + khoảng đệm xung quanh) là một nút, bấm chỗ nào cũng mở form
       $box.append('<button type="button" class="hd-account-btn" data-open-auth="login" aria-label="Đăng nhập hoặc đăng ký">' +
         '<i class="fa-regular fa-user"></i><span>Tài khoản<small>Đăng nhập / Đăng ký</small></span></button>');
     }
@@ -148,7 +144,6 @@ $(function () {
     const password = $("#pass").val();
     if (!username || !password) { showMessage("Vui lòng nhập đầy đủ tài khoản và mật khẩu."); return; }
 
-    // Tài khoản demo admin / 1234 (chỉ dùng để chấm bài)
     let correct = username === "admin" && password === "1234";
     let displayName = username;
     if (!correct) {

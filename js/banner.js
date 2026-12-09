@@ -1,5 +1,3 @@
-// Banner trượt: nút trái/phải, chấm tròn bấm được, tự chuyển sau 5 giây.
-// Tạm dừng khi rê chuột / focus vào banner hoặc khi chuyển sang tab khác.
 (function () {
   var anh = document.getElementById('banner');
   if (!anh) return;

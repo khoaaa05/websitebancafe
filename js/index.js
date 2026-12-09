@@ -1,8 +1,6 @@
-// ===== TRANG CHỦ =====
 (function () {
   var params = new URLSearchParams(location.search);
 
-  // Mã giảm giá
   var khungMa = document.getElementById('vouchers');
   khungMa.innerHTML = maGiamGia.map(function (m) {
     var dieuKien = m.toiThieu ? 'Giảm ' + m.giam + '% cho đơn từ ' + dinhDangTien(m.toiThieu) : 'Giảm ' + m.giam + '% cho mọi đơn hàng';
@@ -26,13 +24,10 @@
     if (navigator.clipboard) navigator.clipboard.writeText(ma).then(xong, xong); else xong();
   });
 
-  // Flash sale
   veDanhSach(document.getElementById('flash-grid'), ds.filter(function (sp) { return sp.giaCu; }), { flash: true });
 
-  // Món mới
   veDanhSach(document.getElementById('new-grid'), ds.filter(function (sp) { return sp.moi; }));
 
-  // Thực đơn theo danh mục (tab)
   var tabs = document.getElementById('menu-tabs');
   tabs.innerHTML = '<button type="button" data-dm="" class="active">Tất cả</button>' +
     danhMuc.map(function (d) { return '<button type="button" data-dm="' + d.ma + '">' + d.ten + '</button>'; }).join('');
@@ -46,13 +41,11 @@
   var dm = params.get('dm');
   chonDanhMuc(danhMuc.some(function (d) { return d.ma === dm; }) ? dm : '');
 
-  // Hiện danh sách riêng: kết quả tìm kiếm (?q=...) hoặc "Xem tất cả" của một mục (?xem=flash|moi)
   var muc = document.getElementById('ket-qua');
   function hienDanhSachRieng(tieuDe, danhSach, tuyChon) {
     document.getElementById('search-title').innerText = tieuDe + ' (' + danhSach.length + ')';
     veDanhSach(document.getElementById('search-grid'), danhSach, tuyChon);
     muc.hidden = false;
-    // Ẩn các mục khác để chỉ thấy sản phẩm của phần đang xem
     ['flash-sale', 'mon-moi', 'thuc-don'].forEach(function (id) { document.getElementById(id).hidden = true; });
     muc.scrollIntoView();
   }

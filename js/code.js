@@ -1,6 +1,3 @@
-// ===== DỮ LIỆU DÙNG CHUNG CHO MỌI TRANG =====
-
-// Danh mục sản phẩm (hiện ở thanh "Danh mục sản phẩm").
 const danhMuc = [
     {ma:'caphe',     ten:'Cà phê',      icon:'fa-mug-hot'},
     {ma:'tra',       ten:'Trà',         icon:'fa-leaf'},
@@ -8,12 +5,6 @@ const danhMuc = [
     {ma:'banhngot',  ten:'Bánh ngọt',   icon:'fa-cookie-bite'},
 ];
 
-// Sản phẩm.
-//  loai   : 'nuocuong' | 'banhmi'  (nhóm lớn, dùng cho sản phẩm tương tự)
-//  nhom   : mã danh mục ở trên
-//  coSize : đồ uống có chọn size S/M/L
-//  giaCu  : có giá cũ => đang Flash Sale; daBan/tong dùng cho thanh "đã bán"
-//  moi    : hiện ở mục "Món mới - Thử ngay!"
 const ds = [
     {id:1, ten:'Cafe dừa',      gia:45000, hinh:'bannercafedua_11_11zon.webp',      loai:'nuocuong', nhom:'caphe', coSize:true, moi:true,
      mota:'Cà phê phin đậm đà hòa cùng cốt dừa xay mịn, béo thơm và mát lạnh.'},
@@ -34,10 +25,8 @@ const ds = [
      mota:'Bánh sừng bò nhiều lớp, vỏ giòn, ruột mềm thơm mùi bơ.'},
 ];
 
-// Giá cộng thêm theo size (đồ uống).
 const GIA_SIZE = { S: 0, M: 6000, L: 10000 };
 
-// Mã giảm giá (nhập ở trang giỏ hàng).
 const maGiamGia = [
     {ma:'CHON20', giam:20, toiThieu:300000},
     {ma:'CHON15', giam:15, toiThieu:200000},

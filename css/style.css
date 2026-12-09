@@ -1,7 +1,3 @@
-/* ===== CHỒN CAFE – STYLESHEET DUY NHẤT =====
-   Gộp từ style.css (bản cũ) và chon.css. Thứ tự quy tắc giữ nguyên như trước,
-   đã bỏ các khai báo bị ghi đè và các selector không còn dùng. */
-
 .row {
   width: 100%;
   display: flex;
@@ -44,24 +40,17 @@ body {
   background-color: white;
 }
 
-/* FORM ĐĂNG NHẬP - ĐĂNG KÝ CHỒN CAFE */
-
 #login {
   min-height: 100px;
-  /* background-color: #F5EDE3; */
   font-family: Arial, sans-serif;
 }
 
 #login * {
   box-sizing: border-box;
 }
-
-/* Khung form */
 #login .auth-card {
   background-color: white;
 }
-
-/* Tên thương hiệu */
 #login .auth-logo {
   text-align: center;
   font-size: 28px;
@@ -76,8 +65,6 @@ body {
   color: #777;
   margin-bottom: 25px;
 }
-
-/* Tab đăng nhập - đăng ký */
 #login .auth-tabs {
   display: flex;
   margin-bottom: 25px;
@@ -99,8 +86,6 @@ body {
   font-weight: bold;
   border-bottom: 3px solid #4e342e;
 }
-
-/* Ô nhập dữ liệu */
 #login .auth-field {
   margin-bottom: 18px;
 }
@@ -126,8 +111,6 @@ body {
 #login .auth-field input:focus {
   border-color: #8d6e63;
 }
-
-/* Hiện mật khẩu */
 #login .auth-check {
   display: flex;
   align-items: center;
@@ -141,8 +124,6 @@ body {
 #login .auth-check input {
   accent-color: #4e342e;
 }
-
-/* Nút đăng nhập - đăng ký */
 #login .auth-submit {
   width: 100%;
   background-color: #4e342e;
@@ -162,8 +143,6 @@ body {
   opacity: 0.6;
   cursor: not-allowed;
 }
-
-/* Chuyển đổi đăng nhập - đăng ký */
 #login .auth-switch {
   text-align: center;
   margin-top: 20px;
@@ -183,8 +162,6 @@ body {
 #login .auth-link:hover {
   text-decoration: underline;
 }
-
-/* Thông báo lỗi hoặc thành công */
 #login .auth-message {
   padding: 10px;
   border-radius: 5px;
@@ -194,31 +171,23 @@ body {
 }
 
 #login .auth-error {
-  /* background-color: #FCE8E6; */
   color: #74492b;
 }
 
 #login .auth-success {
-  /* background-color: #E8F5E9; */
   color: #2e7d32;
 }
-
-/* Chú thích */
 #login .auth-note {
   text-align: center;
   margin-top: 20px;
   font-size: 12px;
   color: #999;
 }
-
-/* Giao diện điện thoại */
 @media (max-width: 480px) {
   #login {
     padding: 30px 12px;
   }
 }
-
-/* Nền popup đăng nhập */
 #login {
   position: fixed;
   top: 0;
@@ -234,8 +203,6 @@ body {
   padding: 30px 15px;
   box-sizing: border-box;
 }
-
-/* Bảng đăng nhập đăng ký */
 #login .auth-card {
   position: relative;
   width: 100%;
@@ -246,8 +213,6 @@ body {
   border-radius: 10px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
 }
-
-/* Nút X */
 #close-login {
   position: absolute;
   top: 10px;
@@ -262,23 +227,17 @@ body {
 #close-login:hover {
   color: #74492b;
 }
-
-/* Màn hình nhỏ */
 @media (max-width: 480px) {
   #login .auth-card {
     padding: 25px 20px;
   }
 }
-/* ===== Dieu chinh nhe thanh menu tai khoan - khong sua JS ===== */
 
 @media (max-width: 1220px) {
   .container {
     max-width: calc(100% - 32px);
   }
 }
-
-/* Giao dien theo ban mau */
-/* Giao dien moi: chi thay doi trinh bay, khong thay doi xu ly du lieu */
 :root {
   --ink: #30251f;
   --accent: #86502f;
@@ -469,8 +428,6 @@ input:focus-visible {
     width: calc(100% - 24px) !important;
   }
 }
-
-/* Cart entry and product purchase controls */
 .cart-count {
   display: inline-flex;
   align-items: center;
@@ -522,8 +479,6 @@ input:focus-visible {
     flex: 1 1 150px;
   }
 }
-
-/* Product catalogue inspired by the supplied reference: clean five-column cards */
 
 .cart-page {
   padding: 8px 0 50px;
@@ -610,10 +565,6 @@ input:focus-visible {
   }
 }
 
-/* Link dấu cộng đến trang chi tiết sản phẩm */
-
-/* Khoi goi y san pham tren trang gio hang (HTML/CSS + jQuery rieng) */
-
 .suggest-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -632,26 +583,12 @@ input:focus-visible {
     gap: 10px;
   }
 }
-
-/* Nút dấu cộng cho sản phẩm gợi ý trong giỏ hàng */
-
-/* Hien thi so luong, khong co nut tang giam */
 .cart-quantity {
   display: inline-block;
   min-width: 24px;
   text-align: center;
   font-weight: 600;
 }
-
-/* Footer Chồn Cafe: một file CSS duy nhất */
-
-/* TRANG GIOI THIEU VA TIN TUC - dung chung style.css */
-
-/* Trang giới thiệu Chồn Cafe: bố cục ba câu chuyện lấy cảm hứng từ trang tham khảo */
-
-/* Giới thiệu — bố cục ba khối tràn chiều ngang theo ảnh tham khảo */
-
-/* Tin tức: lưới bài nổi bật và tin mới theo ảnh tham khảo, giữ hệ màu Chồn Cafe */
 .cn-news-page {
   background: #fff;
   color: #30251f;
@@ -904,32 +841,12 @@ input:focus-visible {
     font-size: 9px;
   }
 }
-
-/* Trang chi tiết dùng chính xác cấu trúc và kích thước menu chung của website. */
-
-/* Thẻ sản phẩm tương tự đồng bộ kiểu thẻ trên trang chủ */
-
-/* ===== Menu tha xuong SAN PHAM - dong bo thiet ke CHON CAFE ===== */
-
-/* The san pham (.col3) trong luoi #cf, #bm va .product-grid */
-
-/* ===== FIX GIAO DIEN THE SAN PHAM TRANG INDEX THEO MAU ===== */
-
-/* Tat style cu cho noi dung ben trong card sau khi duoc JS boc lai */
-
-/* CARD SAN PHAM INDEX - 4 THE MOT HANG THEO HINH MAU */
-
-/* Dong bo font tieu de san pham trang chu voi chu tren header */
-
-/* Gio hang: o so luong giua hai nut -/+ */
 .cart-table .cart-quantity {
   display: inline-block;
   min-width: 24px;
   text-align: center;
   font-weight: 600;
 }
-
-/* ===== BO SUNG: banner, san pham, lien he, chon size ===== */
 
 #lien-he {
   scroll-margin-top: 20px;
@@ -956,16 +873,13 @@ input:focus-visible {
   font-weight: 700;
   cursor: pointer;
   padding: 0;
-} /* =========================================================
-   CHỒN CAFE – GIAO DIỆN ĐẶT HÀNG ONLINE
-   Màu chủ đạo: nâu nhạt cà phê. Nạp SAU style.css.
-   ========================================================= */
+}
 :root {
-  --main: #9a6b45; /* nâu cà phê sữa – thanh menu, footer, nút */
-  --main-dark: #74492b; /* nâu đậm – hover, giá tiền */
-  --main-light: #c39a70; /* nâu sáng – nút "+" */
-  --main-soft: #f7efe6; /* nền kem nhạt */
-  --tan: #ecdcc8; /* be – nút phụ */
+  --main: #9a6b45;
+  --main-dark: #74492b;
+  --main-light: #c39a70;
+  --main-soft: #f7efe6;
+  --tan: #ecdcc8;
   --text: #2b211b;
   --muted: #8a7f78;
   --line: #ece4dc;
@@ -989,8 +903,6 @@ body {
   white-space: nowrap;
   border: 0;
 }
-
-/* ================= HEADER ================= */
 .hd {
   background: #fff;
   position: relative;
@@ -1115,14 +1027,12 @@ body {
 .hd-item strong {
   font-size: 13px;
 }
-
-/* Ô Tài khoản: vùng bấm rộng (khung ẩn) bao cả icon và chữ */
 .hd-account .hd-account-btn {
   display: flex;
   align-items: center;
   gap: 8px;
   margin: -8px -12px;
-  padding: 8px 12px; /* nới vùng bấm ra ngoài mà không đẩy lệch bố cục */
+  padding: 8px 12px;
   border: 0;
   border-radius: 10px;
   background: transparent;
@@ -1182,8 +1092,6 @@ body {
   border-radius: 999px;
   color: #fff;
 }
-
-/* ================= THANH MENU + DANH MỤC ================= */
 .hd-nav {
   background: var(--main);
 }
@@ -1267,15 +1175,11 @@ body {
   text-align: center;
   color: var(--main);
 }
-
-/* Trang chủ: danh mục luôn mở bên trái banner */
 .page-home .hd-cat-list {
   display: block;
   height: 416px;
   box-shadow: none;
 }
-
-/* Thanh "Trang chủ > ..." */
 .bc-bar {
   background: #f5f1ed;
 }
@@ -1297,8 +1201,6 @@ body {
   font-size: 10px;
   color: #b5a99f;
 }
-
-/* ================= BANNER ================= */
 .home .hero {
   margin: 16px 0 0 264px;
 }
@@ -1362,8 +1264,6 @@ body {
   width: 30px;
   background: #fff;
 }
-
-/* ================= MÃ GIẢM GIÁ ================= */
 .vouchers {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1450,8 +1350,6 @@ body {
   font-size: 11px;
   cursor: pointer;
 }
-
-/* ================= KHỐI SẢN PHẨM ================= */
 .home-sec {
   margin: 44px 0;
   scroll-margin-top: 20px;
@@ -1533,8 +1431,6 @@ body {
   border-color: var(--main);
   color: #fff;
 }
-
-/* ================= THẺ SẢN PHẨM ================= */
 .pgrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1686,8 +1582,6 @@ body {
   color: #fff;
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.25);
 }
-
-/* ================= FOOTER (cùng màu thanh menu) ================= */
 .ft {
   margin-top: 56px;
   background: var(--main);
@@ -1848,8 +1742,6 @@ body {
 .toast[hidden] {
   display: none;
 }
-
-/* ================= GIỎ HÀNG ================= */
 .cart-page {
   padding-top: 26px;
 }
@@ -1978,8 +1870,6 @@ body {
 .empty-cart a {
   color: var(--main-dark);
 }
-
-/* ================= CHI TIẾT ================= */
 .detail-main {
   align-items: flex-start;
   margin-top: 24px;
@@ -2006,12 +1896,9 @@ body {
   border-color: var(--main);
   color: #fff;
 }
-
-/* ================= GIỚI THIỆU ================= */
-/* Mỗi khối chia đôi: nửa chữ trên nền màu, nửa ảnh hiện trọn (cắt thẳng, không phóng) */
 .about ~ .ft {
   margin-top: 0;
-} /* footer dính sát khối cuối như ảnh mẫu */
+}
 .about-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2028,7 +1915,6 @@ body {
 .about-content {
   padding: 40px 56px;
 }
-/* Lề ngoài thẳng hàng với khung nội dung 1180px của trang */
 .about-origin .about-content,
 .about-career .about-content {
   padding-left: max(24px, calc((100vw - 1180px) / 2));
@@ -2061,8 +1947,6 @@ body {
   font-size: 16px;
   line-height: 1.7;
 }
-
-/* Khối 1: chữ trái – ảnh phải */
 .about-origin {
   color: #4b2e22;
   background: #fff;
@@ -2073,13 +1957,11 @@ body {
 .about-origin .about-content {
   order: 1;
 }
-/* Khối 2: ảnh trái – chữ phải */
 .about-service {
   color: #fff;
   background: #c39a70;
   text-align: right;
 }
-/* Khối 3: chữ trái – ảnh phải */
 .about-career {
   color: #fff;
   background: #8a5a34;
@@ -2090,8 +1972,6 @@ body {
 .about-career .about-content {
   order: 1;
 }
-
-/* ================= LIÊN HỆ ================= */
 .contact-page {
   padding-top: 40px;
 }
@@ -2201,7 +2081,6 @@ body {
   background: var(--main);
   color: #fff;
 }
-/* Khối thông tin cửa hàng + bản đồ – CSS GỐC (giữ nguyên theo code được cung cấp) */
 .store-location {
   max-width: 900px;
   margin: 20px auto;
@@ -2277,8 +2156,6 @@ body {
   width: 100%;
   border-radius: 8px;
 }
-
-/* ================= TIN TỨC: icon thay emoji ================= */
 .cn-photo-credit {
   margin: 22px 0 0;
   font-size: 12px;
@@ -2297,8 +2174,6 @@ body {
   color: var(--main);
   font-size: 9px;
 }
-
-/* ================= RESPONSIVE ================= */
 @media (max-width: 1100px) {
   .pgrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2354,7 +2229,6 @@ body {
   }
 }
 @media (max-width: 750px) {
-  /* Giới thiệu: ảnh trên, chữ dưới */
   .about-panel {
     grid-template-columns: 1fr;
   }
@@ -2438,8 +2312,6 @@ body {
   .contact-page {
     padding-top: 26px;
   }
-
-  /* Giỏ hàng: bảng -> thẻ */
   .cart-table-wrap {
     overflow: visible;
   }
@@ -2523,8 +2395,6 @@ body {
     font-size: 13px;
   }
 }
-
-/* ===== Thông tin giao hàng (trang giỏ hàng) ===== */
 .checkout-box {
   margin-top: 24px;
   padding: 20px;
@@ -2579,8 +2449,6 @@ body {
     flex: 1 1 140px;
   }
 }
-
-/* ===== Logo chữ CHONCAFE (góc trái header, bấm về trang chủ) – cùng font với toàn web ===== */
 .hd-logo {
   flex-shrink: 0;
   color: var(--main-dark);

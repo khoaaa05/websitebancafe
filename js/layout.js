@@ -1,6 +1,3 @@
-// ===== HEADER + FOOTER DÙNG CHUNG =====
-// Mỗi trang chỉ cần <div id="site-header"></div> và <div id="site-footer"></div>.
-// Viết một lần ở đây thay vì chép lại trong từng file HTML.
 (function () {
   var dsDanhMuc = typeof danhMuc !== 'undefined' ? danhMuc : [];
   var listDanhMuc = dsDanhMuc.map(function (d) {
@@ -84,20 +81,17 @@
   document.getElementById('site-header').outerHTML = header;
   document.getElementById('site-footer').outerHTML = footer;
 
-  // Đánh dấu trang đang xem trên thanh menu
   var tenFile = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.hd-nav-inner > a').forEach(function (a) {
     if (a.getAttribute('href') === tenFile) a.classList.add('active');
   });
 
-  // Danh mục: trên điện thoại bấm để mở/đóng
   var nutDM = document.querySelector('.hd-cat-btn');
   nutDM.addEventListener('click', function () {
     var mo = document.querySelector('.hd-cat').classList.toggle('open');
     nutDM.setAttribute('aria-expanded', String(mo));
   });
 
-  // Gợi ý khi gõ vào ô tìm kiếm
   var o = document.querySelector('.hd-search input');
   var hop = document.querySelector('.hd-suggest');
   var params = new URLSearchParams(location.search);
@@ -117,7 +111,6 @@
     if (!e.target.closest('.hd-cat')) document.querySelector('.hd-cat').classList.remove('open');
   });
 
-  // Đăng ký nhận tin (demo: lưu email vào trình duyệt)
   document.querySelector('.ft-news').addEventListener('submit', function (e) {
     e.preventDefault();
     var email = this.querySelector('input').value.trim().toLowerCase();
@@ -128,13 +121,11 @@
     this.reset();
   });
 
-  // Nút lên đầu trang
   var lenDau = document.querySelector('.to-top');
   window.addEventListener('scroll', function () { lenDau.classList.toggle('show', window.scrollY > 400); });
   lenDau.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
 
-// Bỏ dấu tiếng Việt để tìm "tra sen" vẫn ra "Trà sen".
 function boDau(s) {
   return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 }
