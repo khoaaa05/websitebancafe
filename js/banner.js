@@ -4,7 +4,7 @@
   var danhSachAnh = [
     { src: 'images/banner-phin-sua-da.webp', alt: 'Phin sữa đá' },
     { src: 'images/banner-san-qua.webp', alt: 'Chương trình săn quà khi mua cà phê phin' },
-    { src: 'images/banner3_28_11zon.webp', alt: 'Trà sen – sen bùi, kem mịn' },
+    { src: 'images/banner-tra-sen.webp', alt: 'Trà sen vàng củ năng và trà sen vàng cốm non – sen bùi, kem mịn' },
     { src: 'images/banner-matcha.webp', alt: 'Matcha latte và matcha dừa mây – phiên bản giới hạn' }
   ];
   var viTri = 0;
