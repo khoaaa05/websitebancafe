@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Liên hệ | Chồn Cafe</title>
+  <meta content="Liên hệ Chồn Cafe – địa chỉ, giờ mở cửa và hệ thống cửa hàng tại TP. Hồ Chí Minh." name="description" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <div class="bc-bar">
+    <nav aria-label="Vị trí trang" class="container breadcrumb"><a href="index.html"><i class="fa-solid fa-house"></i> Trang chủ</a> <i class="fa-solid fa-angle-right"></i> <span>Liên hệ</span></nav>
+  </div>
+
+  <main class="container contact-page">
+    <div class="ct-grid">
+      <!-- Cột trái: thông tin + form -->
+      <div class="ct-left">
+        <h1 class="ct-title">Chồn Cafe – Cà phê đậm vị, trọn từng khoảnh khắc</h1>
+        <ul class="ct-info">
+          <li><i class="fa-solid fa-location-dot"></i> Địa chỉ: 215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</li>
+          <li><i class="fa-solid fa-store"></i> Hệ thống 6 cửa hàng: Bình Phú, Nguyễn Huệ, Phú Nhuận, Tân Bình, Gò Vấp, Thảo Điền</li>
+          <li><i class="fa-regular fa-clock"></i> Giờ mở cửa: 7:00 – 22:00, tất cả các ngày trong tuần</li>
+          <li><i class="fa-solid fa-truck-fast"></i> Giao hàng tận nơi trong giờ mở cửa</li>
+        </ul>
+
+        <h2 class="ct-form-title"><i class="fa-regular fa-envelope"></i> LIÊN HỆ VỚI CHÚNG TÔI</h2>
+        <form class="ct-form" id="contact-form" novalidate>
+          <div class="ct-field">
+            <label class="sr-only" for="ct-name">Họ tên</label>
+            <i class="fa-regular fa-user"></i>
+            <input autocomplete="name" id="ct-name" placeholder="Họ tên*" required type="text" />
+          </div>
+          <div class="ct-field">
+            <label class="sr-only" for="ct-email">Email</label>
+            <i class="fa-regular fa-envelope"></i>
+            <input autocomplete="email" id="ct-email" placeholder="Email*" required type="email" />
+          </div>
+          <div class="ct-field">
+            <label class="sr-only" for="ct-phone">Số điện thoại</label>
+            <i class="fa-solid fa-mobile-screen"></i>
+            <input autocomplete="tel" id="ct-phone" inputmode="tel" placeholder="Số điện thoại*" required type="tel" />
+          </div>
+          <div class="ct-field ct-field-area">
+            <label class="sr-only" for="ct-message">Nội dung</label>
+            <i class="fa-regular fa-comment-dots"></i>
+            <textarea id="ct-message" placeholder="Nhập nội dung*" required rows="5"></textarea>
+          </div>
+          <p aria-live="polite" class="ct-msg" id="ct-msg" role="status"></p>
+          <button class="ct-submit" type="submit"><i class="fa-solid fa-paper-plane"></i> Gửi liên hệ của bạn</button>
+        </form>
+      </div>
+
+      <!-- Cột phải: thông tin cửa hàng + bản đồ -->
+      <div class="ct-right">
+        <div class="store-location">
+          <!-- Phần hiển thị thông tin địa chỉ -->
+          <div class="store-info">
+            <h2>Chồn Cafe Bình Phú</h2>
+            <p><strong>Địa chỉ:</strong> 215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</p>
+            <p><strong>Giờ mở cửa:</strong> 07:00 – 22:00 (Hàng ngày)</p>
+            <a class="btn-direction" href="https://www.google.com/maps/dir/?api=1&amp;destination=215%20Nguy%E1%BB%85n%20V%C4%83n%20Lu%C3%B4ng%2C%20B%C3%ACnh%20Ph%C3%BA%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh" rel="noopener" target="_blank">
+              Xem chỉ đường trên Google Maps
+            </a>
+          </div>
+
+          <!-- Phần nhúng bản đồ -->
+          <div class="store-map">
+            <iframe
+              title="Bản đồ Chồn Cafe Bình Phú, 215 Nguyễn Văn Luông"
+              src="https://www.google.com/maps?q=215%20Nguy%E1%BB%85n%20V%C4%83n%20Lu%C3%B4ng%2C%20B%C3%ACnh%20Ph%C3%BA%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh&amp;z=17&amp;output=embed"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hệ thống cửa hàng -->
+    <section aria-labelledby="cua-hang-title" class="home-sec" id="cua-hang">
+      <div class="sec-head">
+        <h2 class="sec-title" id="cua-hang-title"><i class="fa-solid fa-map-location-dot"></i> HỆ THỐNG CỬA HÀNG</h2>
+      </div>
+      <div class="ct-stores">
+        <ul class="ct-store-list">
+          <li><i class="fa-solid fa-location-dot"></i><div><strong>Chồn Cafe Bình Phú</strong><span>215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</span></div></li>
+          <li><i class="fa-solid fa-location-dot"></i><div><strong>Chồn Cafe Nguyễn Huệ</strong><span>Khu vực Nguyễn Huệ, TP. Hồ Chí Minh</span></div></li>
+          <li><i class="fa-solid fa-location-dot"></i><div><strong>Chồn Cafe Phú Nhuận</strong><span>Khu vực Phú Nhuận, TP. Hồ Chí Minh</span></div></li>
+          <li><i class="fa-solid fa-location-dot"></i><div><strong>Chồn Cafe Tân Bình</strong><span>Khu vực Tân Bình, TP. Hồ Chí Minh</span></div></li>
+          <li><i class="fa-solid fa-location-dot"></i><div><strong>Chồn Cafe Gò Vấp</strong><span>Khu vực Gò Vấp, TP. Hồ Chí Minh</span></div></li>
+          <li><i class="fa-solid fa-location-dot"></i><div><strong>Chồn Cafe Thảo Điền</strong><span>Khu vực Thảo Điền, TP. Hồ Chí Minh</span></div></li>
+        </ul>
+        <img alt="Bản đồ các cửa hàng Chồn Cafe tại TP. Hồ Chí Minh" class="ct-store-map" loading="lazy"
+          src="images/ggmap_10_11zon.webp" />
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/code.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/lien-he.js"></script>
+</body>
+
+</html>
