@@ -41,7 +41,7 @@
     '<footer class="ft">' +
       '<div class="container ft-grid">' +
         '<div class="ft-col ft-about">' +
-          '<h3><i class="fa-solid fa-mug-hot"></i> CHỒN CAFE</h3>' +
+          '<p class="ft-logo">CHONCAFE</p>' +
           '<p>Cà phê đậm vị, trọn từng khoảnh khắc. Một chất phin từ 1999.</p>' +
           '<ul class="ft-contact">' +
             '<li><i class="fa-solid fa-location-dot"></i> 215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</li>' +

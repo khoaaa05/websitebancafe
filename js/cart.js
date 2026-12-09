@@ -89,7 +89,7 @@ function taoTheSanPham(sp, tuyChon) {
       '</div>';
   if (tuyChon.flash && sp.daBan) {
     var pt = Math.min(100, Math.round(sp.daBan / sp.tong * 100));
-    html += '<div class="pcard-sold"><span style="width:' + pt + '%"></span><em>' + sp.daBan + ' sản phẩm đã bán</em></div>';
+    html += '<div class="pcard-sold"><div class="pcard-sold-bar"><span style="width:' + pt + '%"></span></div><em>Đã bán ' + sp.daBan + '</em></div>';
   }
   return html + '</div></article>';
 }
@@ -188,8 +188,8 @@ function veGoiY() {
   var khung = document.getElementById('suggest-grid');
   if (!khung) return;
   var daCo = layGioHang().map(function (d) { return Number(d.id); });
-  var goiY = ds.filter(function (sp) { return daCo.indexOf(sp.id) === -1; }).slice(0, 5);
-  veDanhSach(khung, goiY.length ? goiY : ds.slice(0, 5));
+  var goiY = ds.filter(function (sp) { return daCo.indexOf(sp.id) === -1; }).slice(0, 4);
+  veDanhSach(khung, goiY.length ? goiY : ds.slice(0, 4));
 }
 
 capNhatSoLuong();

@@ -24,9 +24,9 @@
     if (navigator.clipboard) navigator.clipboard.writeText(ma).then(xong, xong); else xong();
   });
 
-  veDanhSach(document.getElementById('flash-grid'), ds.filter(function (sp) { return sp.giaCu; }), { flash: true });
+  veDanhSach(document.getElementById('flash-grid'), ds.filter(function (sp) { return sp.giaCu; }).slice(0, 4), { flash: true });
 
-  veDanhSach(document.getElementById('new-grid'), ds.filter(function (sp) { return sp.moi; }));
+  veDanhSach(document.getElementById('new-grid'), ds.filter(function (sp) { return sp.moi; }).slice(0, 4));
 
   var tabs = document.getElementById('menu-tabs');
   tabs.innerHTML = '<button type="button" data-dm="" class="active">Tất cả</button>' +
