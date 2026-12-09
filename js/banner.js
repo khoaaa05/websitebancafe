@@ -4,10 +4,10 @@
   var anh = document.getElementById('banner');
   if (!anh) return;
   var danhSachAnh = [
-    { src: 'images/banner1_29_11zon.webp', alt: 'Phin sữa đá – một chất phin' },
-    { src: 'images/banner2_13_11zon.webp', alt: 'Chương trình săn quà khi mua cà phê' },
+    { src: 'images/banner-phin-sua-da.webp', alt: 'Phin sữa đá' },
+    { src: 'images/banner-san-qua.webp', alt: 'Chương trình săn quà khi mua cà phê phin' },
     { src: 'images/banner3_28_11zon.webp', alt: 'Trà sen – sen bùi, kem mịn' },
-    { src: 'images/banner4_25_11zon.webp', alt: 'Matcha latte và dừa mây' }
+    { src: 'images/banner-matcha.webp', alt: 'Matcha latte và matcha dừa mây – phiên bản giới hạn' }
   ];
   var viTri = 0;
   var hen = null;

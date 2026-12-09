@@ -2579,3 +2579,45 @@ body {
     flex: 1 1 140px;
   }
 }
+
+/* ===== Logo chữ CHONCAFE (góc trái header, bấm về trang chủ) – cùng font với toàn web ===== */
+.hd-logo {
+  flex-shrink: 0;
+  color: var(--main-dark);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.hd-logo:hover {
+  color: var(--main);
+}
+@media (max-width: 1100px) {
+  .hd-logo {
+    font-size: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .hd-logo {
+    order: -2;
+    font-size: 21px;
+  }
+  .hd-actions {
+    width: auto;
+    flex: 1;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 400px) {
+  .hd-logo {
+    font-size: 19px;
+  }
+}
+@media (max-width: 400px) {
+  .hd-account-btn small {
+    display: none;
+  }
+}

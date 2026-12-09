@@ -10,6 +10,7 @@
   var header =
     '<header class="hd">' +
       '<div class="container hd-top">' +
+        '<a class="hd-logo" href="index.html" aria-label="CHONCAFE – về trang chủ">CHONCAFE</a>' +
         '<form class="hd-search" action="index.html" role="search">' +
           '<input type="search" name="q" placeholder="Bạn muốn uống gì hôm nay?" autocomplete="off" aria-label="Tìm sản phẩm">' +
           '<button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass"></i></button>' +
