@@ -70,11 +70,37 @@
             <i class="fa-solid fa-mobile-screen"></i>
             <input autocomplete="tel" id="co-phone" inputmode="tel" placeholder="Số điện thoại*" required type="tel" />
           </div>
-          <div class="ct-field checkout-wide">
-            <label class="sr-only" for="co-address">Địa chỉ giao hàng</label>
-            <i class="fa-solid fa-location-dot"></i>
-            <input autocomplete="street-address" id="co-address" placeholder="Địa chỉ giao hàng (số nhà, đường, phường)*" required type="text" />
+          <div class="ct-field">
+            <label class="sr-only" for="co-province">Tỉnh / Thành phố</label>
+            <i class="fa-solid fa-city"></i>
+            <select id="co-province" required>
+              <option value="">Đang tải tỉnh / thành phố…</option>
+            </select>
           </div>
+          <div class="ct-field">
+            <label class="sr-only" for="co-ward">Phường / Xã</label>
+            <i class="fa-solid fa-map-location-dot"></i>
+            <select disabled id="co-ward" required>
+              <option value="">Chọn phường / xã*</option>
+            </select>
+          </div>
+          <div class="ct-field checkout-wide">
+            <label class="sr-only" for="co-street">Số nhà, tên đường</label>
+            <i class="fa-solid fa-location-dot"></i>
+            <input autocomplete="address-line1" id="co-street" placeholder="Số nhà, tên đường*" required type="text" />
+          </div>
+          <p class="checkout-hint checkout-wide" hidden id="address-hint"></p>
+          <fieldset class="pay-methods checkout-wide">
+            <legend>Phương thức thanh toán</legend>
+            <label class="pay-option">
+              <input checked name="co-pay" type="radio" value="cod" />
+              <span><i class="fa-solid fa-money-bill-wave"></i> <strong>Thanh toán khi nhận hàng</strong><small>Trả tiền mặt cho nhân viên giao hàng</small></span>
+            </label>
+            <label class="pay-option">
+              <input name="co-pay" type="radio" value="qr" />
+              <span><i class="fa-solid fa-qrcode"></i> <strong>Chuyển khoản trước bằng mã QR</strong><small>Quét mã VietQR bằng app ngân hàng hoặc ví điện tử</small></span>
+            </label>
+          </fieldset>
           <div class="ct-field ct-field-area checkout-wide">
             <label class="sr-only" for="co-note">Ghi chú</label>
             <i class="fa-regular fa-comment-dots"></i>
@@ -86,6 +112,26 @@
             <button class="ct-submit" type="submit"><i class="fa-solid fa-check"></i> Xác nhận đặt hàng</button>
           </div>
         </form>
+
+        <div class="qr-step" hidden id="qr-step">
+          <img alt="Mã VietQR chuyển khoản cho Chồn Cafe" class="qr-img" src="images/qr-thanh-toan.webp" />
+          <div class="qr-info">
+            <h3>Quét mã để thanh toán</h3>
+            <ol>
+              <li>Mở app ngân hàng hoặc ví điện tử, chọn <b>Quét mã QR</b>.</li>
+              <li>Nhập <b>đúng số tiền</b> và <b>nội dung chuyển khoản</b> bên dưới.</li>
+              <li>Chuyển xong, bấm <b>"Tôi đã chuyển khoản"</b>.</li>
+            </ol>
+            <div class="qr-row"><span>Số tiền</span><strong id="qr-amount">0đ</strong><button data-copy="qr-amount-raw" type="button"><i class="fa-regular fa-copy"></i> Sao chép</button></div>
+            <div class="qr-row"><span>Nội dung</span><strong id="qr-content">CHONCAFE</strong><button data-copy="qr-content" type="button"><i class="fa-regular fa-copy"></i> Sao chép</button></div>
+            <input id="qr-amount-raw" type="hidden" />
+            <p aria-live="polite" class="ct-msg" id="qr-msg" role="status"></p>
+            <div class="checkout-buttons">
+              <button class="checkout-cancel" id="qr-back" type="button"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+              <button class="ct-submit" id="qr-done" type="button"><i class="fa-solid fa-check"></i> Tôi đã chuyển khoản</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <p class="order-success" hidden id="order-success" role="status"><i class="fa-solid fa-circle-check"></i> <span data-order-text></span></p>

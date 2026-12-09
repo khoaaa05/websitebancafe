@@ -217,18 +217,99 @@ if (document.getElementById('addCart')) {
   var khungDat = document.getElementById('checkout-box');
   var formDat = document.getElementById('checkout-form');
   var msgDat = document.getElementById('checkout-msg');
+  var buocQR = document.getElementById('qr-step');
+  var oTinh = document.getElementById('co-province');
+  var oPhuong = document.getElementById('co-ward');
+  var oDuong = document.getElementById('co-street');
+  var goiYDiaChi = document.getElementById('address-hint');
+  var API_DIA_CHI = 'https://provinces.open-api.vn/api/v2/';
+  var MA_TP_HCM = '79';
+  var diaChiThuCong = false;
+  var donCho = null;
 
   function baoLoiDat(o, noiDung) {
-    o.closest('.ct-field').classList.add('ct-error');
+    var o2 = o.closest('.ct-field') || o.closest('fieldset');
+    if (o2) o2.classList.add('ct-error');
     o.focus();
     msgDat.className = 'ct-msg ct-msg-error';
     msgDat.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> ' + noiDung;
   }
 
+  function taiJSON(url, khoa) {
+    var daLuu = sessionStorage.getItem(khoa);
+    if (daLuu) {
+      try { return Promise.resolve(JSON.parse(daLuu)); } catch (e) {}
+    }
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      try { sessionStorage.setItem(khoa, JSON.stringify(data)); } catch (e) {}
+      return data;
+    });
+  }
+
+  function doDanhSach(select, ds, nhan) {
+    select.innerHTML = '<option value="">' + nhan + '</option>' + ds.map(function (x) {
+      return '<option value="' + x.code + '">' + x.name + '</option>';
+    }).join('');
+  }
+
+  function chuyenSangNhapTay() {
+    diaChiThuCong = true;
+    oTinh.closest('.ct-field').hidden = true;
+    oPhuong.closest('.ct-field').hidden = true;
+    oDuong.placeholder = 'Địa chỉ đầy đủ (số nhà, đường, phường/xã, tỉnh/thành)*';
+    goiYDiaChi.hidden = false;
+    goiYDiaChi.innerHTML = '<i class="fa-solid fa-circle-info"></i> Không tải được danh sách địa chỉ, bạn vui lòng nhập địa chỉ đầy đủ.';
+  }
+
+  var daTaiTinh = false;
+  function taiTinhThanh() {
+    if (daTaiTinh) return;
+    daTaiTinh = true;
+    taiJSON(API_DIA_CHI + 'p/', 'choncafe_dc_tinh').then(function (ds) {
+      ds = ds.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
+      doDanhSach(oTinh, ds, 'Chọn tỉnh / thành phố*');
+      if (ds.some(function (t) { return String(t.code) === MA_TP_HCM; })) {
+        oTinh.value = MA_TP_HCM;
+        taiPhuongXa(MA_TP_HCM);
+      }
+    }).catch(chuyenSangNhapTay);
+  }
+
+  function taiPhuongXa(maTinh) {
+    oPhuong.disabled = true;
+    oPhuong.innerHTML = '<option value="">' + (maTinh ? 'Đang tải phường / xã…' : 'Chọn phường / xã*') + '</option>';
+    if (!maTinh) return;
+    taiJSON(API_DIA_CHI + 'p/' + maTinh + '?depth=2', 'choncafe_dc_px_' + maTinh).then(function (tinh) {
+      if (oTinh.value !== String(maTinh)) return;
+      var ds = (tinh.wards || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
+      doDanhSach(oPhuong, ds, 'Chọn phường / xã*');
+      oPhuong.disabled = false;
+    }).catch(chuyenSangNhapTay);
+  }
+
+  oTinh.addEventListener('change', function () { taiPhuongXa(oTinh.value); });
+
+  function tenDaChon(select) {
+    var o = select.options[select.selectedIndex];
+    return o && o.value ? o.textContent : '';
+  }
+
+  var tieuDeDat = document.getElementById('checkout-title');
+  function hienForm() {
+    formDat.hidden = false;
+    buocQR.hidden = true;
+    tieuDeDat.innerHTML = '<i class="fa-solid fa-truck-fast"></i> THÔNG TIN GIAO HÀNG';
+  }
+
   document.getElementById('checkout-button').addEventListener('click', function () {
     if (layGioHang().length === 0) return;
     khungDat.hidden = false;
+    hienForm();
     msgDat.textContent = '';
+    taiTinhThanh();
     var oTen = document.getElementById('co-name');
     var nguoiDung = sessionStorage.getItem('choncafe_current_user');
     if (!oTen.value && nguoiDung) oTen.value = nguoiDung;
@@ -244,32 +325,25 @@ if (document.getElementById('addCart')) {
     var o = e.target.closest('.ct-field');
     if (o) o.classList.remove('ct-error');
   });
+  formDat.addEventListener('change', function (e) {
+    var o = e.target.closest('.ct-field');
+    if (o) o.classList.remove('ct-error');
+  });
 
-  formDat.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var ten = document.getElementById('co-name');
-    var sdt = document.getElementById('co-phone');
-    var diaChi = document.getElementById('co-address');
-    var ghiChu = document.getElementById('co-note');
-
-    if (ten.value.trim().length < 2) return baoLoiDat(ten, 'Vui lòng nhập họ tên người nhận.');
-    if (!/^0\d{9}$/.test(sdt.value.replace(/[\s.-]/g, ''))) return baoLoiDat(sdt, 'Số điện thoại gồm 10 số và bắt đầu bằng 0.');
-    if (diaChi.value.trim().length < 8) return baoLoiDat(diaChi, 'Vui lòng nhập địa chỉ giao hàng đầy đủ.');
-
+  function taoDon() {
     var kq = hienThiGioHang();
-    if (!kq || kq.gio.length === 0) return;
-    var maDon = 'CC' + Date.now().toString().slice(-8);
-    var dsDon = [];
-    try { dsDon = JSON.parse(localStorage.getItem(KHOA_DON_HANG) || '[]'); } catch (err) {}
-    if (!Array.isArray(dsDon)) dsDon = [];
-    dsDon.push({
-      maDon: maDon,
+    if (!kq || kq.gio.length === 0) return null;
+    var dc = diaChiThuCong
+      ? oDuong.value.trim()
+      : [oDuong.value.trim(), tenDaChon(oPhuong), tenDaChon(oTinh)].join(', ');
+    return {
+      maDon: 'CC' + Date.now().toString().slice(-8),
       luc: new Date().toISOString(),
       taiKhoan: sessionStorage.getItem('choncafe_current_user') || '',
-      nguoiNhan: ten.value.trim(),
-      sdt: sdt.value.trim(),
-      diaChi: diaChi.value.trim(),
-      ghiChu: ghiChu.value.trim(),
+      nguoiNhan: document.getElementById('co-name').value.trim(),
+      sdt: document.getElementById('co-phone').value.trim(),
+      diaChi: dc,
+      ghiChu: document.getElementById('co-note').value.trim(),
       sanPham: kq.gio.map(function (d) {
         var sp = timSanPham(d.id);
         return { id: d.id, ten: sp.ten, size: d.size, sl: d.sl, donGia: tinhDonGia(sp, d.size) };
@@ -278,22 +352,103 @@ if (document.getElementById('addCart')) {
       maGiam: kq.ma,
       giamGia: kq.giam,
       tongTien: kq.tamTinh - kq.giam
-    });
+    };
+  }
+
+  function luuDon(don, loiNhan) {
+    var dsDon = [];
+    try { dsDon = JSON.parse(localStorage.getItem(KHOA_DON_HANG) || '[]'); } catch (err) {}
+    if (!Array.isArray(dsDon)) dsDon = [];
+    dsDon.push(don);
     localStorage.setItem(KHOA_DON_HANG, JSON.stringify(dsDon));
 
-    var tenNguoiNhan = ten.value.trim();
-    var tong = kq.tamTinh - kq.giam;
     luuGioHang([]);
     localStorage.removeItem(KHOA_MA_GIAM);
     oMa.value = '';
     formDat.reset();
     hienThiGioHang();
+    hienForm();
     khungDat.hidden = true;
+    donCho = null;
     var tb = document.getElementById('order-success');
-    tb.querySelector('[data-order-text]').textContent = 'Cảm ơn ' + tenNguoiNhan + '! Đơn hàng ' + maDon +
-      ' (' + dinhDangTien(tong) + ') đã được ghi nhận. Chồn Cafe sẽ gọi xác nhận và giao trong giờ mở cửa 7:00 – 22:00. (Bản demo, chưa có thanh toán trực tuyến.)';
+    tb.querySelector('[data-order-text]').textContent = loiNhan;
     tb.hidden = false;
     document.getElementById('empty-cart').hidden = true;
     tb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function hienBuocQR(don) {
+    donCho = don;
+    document.getElementById('qr-amount').textContent = dinhDangTien(don.tongTien);
+    document.getElementById('qr-amount-raw').value = String(don.tongTien);
+    document.getElementById('qr-content').textContent = 'CHONCAFE ' + don.maDon;
+    document.getElementById('qr-msg').textContent = '';
+    formDat.hidden = true;
+    buocQR.hidden = false;
+    tieuDeDat.innerHTML = '<i class="fa-solid fa-qrcode"></i> THANH TOÁN CHUYỂN KHOẢN';
+    khungDat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  formDat.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ten = document.getElementById('co-name');
+    var sdt = document.getElementById('co-phone');
+
+    if (ten.value.trim().length < 2) return baoLoiDat(ten, 'Vui lòng nhập họ tên người nhận.');
+    if (!/^0\d{9}$/.test(sdt.value.replace(/[\s.-]/g, ''))) return baoLoiDat(sdt, 'Số điện thoại gồm 10 số và bắt đầu bằng 0.');
+    if (diaChiThuCong) {
+      if (oDuong.value.trim().length < 10) return baoLoiDat(oDuong, 'Vui lòng nhập địa chỉ giao hàng đầy đủ.');
+    } else {
+      if (!oTinh.value) return baoLoiDat(oTinh, 'Vui lòng chọn tỉnh / thành phố.');
+      if (!oPhuong.value) return baoLoiDat(oPhuong, 'Vui lòng chọn phường / xã.');
+      if (oDuong.value.trim().length < 3) return baoLoiDat(oDuong, 'Vui lòng nhập số nhà, tên đường.');
+    }
+
+    var don = taoDon();
+    if (!don) return;
+    var cachTra = (formDat.querySelector('input[name="co-pay"]:checked') || {}).value;
+    if (cachTra === 'qr') {
+      don.thanhToan = 'Chuyển khoản QR';
+      don.trangThai = 'Chờ xác nhận thanh toán';
+      hienBuocQR(don);
+      return;
+    }
+    don.thanhToan = 'Thanh toán khi nhận hàng';
+    don.trangThai = 'Chờ xác nhận';
+    luuDon(don, 'Cảm ơn ' + don.nguoiNhan + '! Đơn hàng ' + don.maDon + ' (' + dinhDangTien(don.tongTien) +
+      ') đã được ghi nhận, bạn thanh toán khi nhận hàng. Chồn Cafe sẽ gọi xác nhận và giao trong giờ mở cửa 7:00 – 22:00.');
+  });
+
+  buocQR.addEventListener('click', function (e) {
+    var nut = e.target.closest('[data-copy]');
+    if (!nut) return;
+    var o = document.getElementById(nut.dataset.copy);
+    var giaTri = 'value' in o && o.tagName === 'INPUT' ? o.value : o.textContent;
+    var xong = function () { thongBao('Đã sao chép: ' + giaTri); };
+    if (navigator.clipboard) navigator.clipboard.writeText(giaTri).then(xong, xong); else xong();
+  });
+
+  document.getElementById('qr-back').addEventListener('click', function () {
+    donCho = null;
+    hienForm();
+  });
+
+  document.getElementById('qr-done').addEventListener('click', function () {
+    if (!donCho) return hienForm();
+    var moi = taoDon();
+    if (!moi) return hienForm();
+    if (moi.tongTien !== donCho.tongTien) {
+      moi.thanhToan = donCho.thanhToan;
+      moi.trangThai = donCho.trangThai;
+      moi.maDon = donCho.maDon;
+      hienBuocQR(moi);
+      var m = document.getElementById('qr-msg');
+      m.className = 'ct-msg ct-msg-error';
+      m.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Giỏ hàng vừa thay đổi, số tiền mới là ' + dinhDangTien(moi.tongTien) + '. Vui lòng kiểm tra lại trước khi chuyển.';
+      return;
+    }
+    luuDon(donCho, 'Cảm ơn ' + donCho.nguoiNhan + '! Đơn hàng ' + donCho.maDon + ' (' + dinhDangTien(donCho.tongTien) +
+      ') đã được ghi nhận. Chồn Cafe sẽ kiểm tra khoản chuyển khoản với nội dung "CHONCAFE ' + donCho.maDon +
+      '", rồi gọi xác nhận và giao trong giờ mở cửa 7:00 – 22:00.');
   });
 }
