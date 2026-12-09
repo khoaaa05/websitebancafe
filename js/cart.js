@@ -162,6 +162,8 @@ function hienThiGioHang() {
   var daDat = document.getElementById('order-success');
   if (daDat && gio.length) daDat.hidden = true;
   document.getElementById('checkout-button').disabled = gio.length === 0;
+  var goiYDN = document.getElementById('login-hint');
+  if (goiYDN) goiYDN.hidden = gio.length === 0 || !!sessionStorage.getItem('choncafe_current_user');
   if (gio.length === 0) document.getElementById('checkout-box').hidden = true;
   luuGioHang(gio);
   veGoiY();
@@ -304,8 +306,34 @@ if (document.getElementById('addCart')) {
     tieuDeDat.innerHTML = '<i class="fa-solid fa-truck-fast"></i> THÔNG TIN GIAO HÀNG';
   }
 
+  var choThanhToan = false;
+  function daDangNhap() {
+    return !!sessionStorage.getItem('choncafe_current_user');
+  }
+  function yeuCauDangNhap() {
+    choThanhToan = true;
+    khungDat.hidden = true;
+    thongBao('Vui lòng đăng nhập tài khoản để thanh toán.');
+    var nut = document.querySelector('#login-hint [data-open-auth]');
+    if (nut) nut.click();
+  }
+  function capNhatDangNhap() {
+    var co = daDangNhap();
+    document.getElementById('login-hint').hidden = co || layGioHang().length === 0;
+    if (!co) khungDat.hidden = true;
+  }
+  document.addEventListener('choncafe:auth', function () {
+    capNhatDangNhap();
+    if (daDangNhap() && choThanhToan) {
+      choThanhToan = false;
+      document.getElementById('checkout-button').click();
+    }
+  });
+  capNhatDangNhap();
+
   document.getElementById('checkout-button').addEventListener('click', function () {
     if (layGioHang().length === 0) return;
+    if (!daDangNhap()) return yeuCauDangNhap();
     khungDat.hidden = false;
     hienForm();
     msgDat.textContent = '';
@@ -391,6 +419,7 @@ if (document.getElementById('addCart')) {
 
   formDat.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (!daDangNhap()) return yeuCauDangNhap();
     var ten = document.getElementById('co-name');
     var sdt = document.getElementById('co-phone');
 
@@ -434,6 +463,7 @@ if (document.getElementById('addCart')) {
   });
 
   document.getElementById('qr-done').addEventListener('click', function () {
+    if (!daDangNhap()) return yeuCauDangNhap();
     if (!donCho) return hienForm();
     var moi = taoDon();
     if (!moi) return hienForm();

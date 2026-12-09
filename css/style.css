@@ -2761,3 +2761,25 @@ body {
     flex-basis: calc(100% - 92px);
   }
 }
+
+.login-hint {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff4e5;
+  color: var(--main-dark);
+  font-size: 14px;
+}
+.login-hint i {
+  margin-right: 6px;
+}
+.login-hint button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -84,6 +84,7 @@ $(function () {
         '<i class="fa-regular fa-user"></i><span>Tài khoản<small>Đăng nhập / Đăng ký</small></span></button>');
     }
     $("#login").hide();
+    document.dispatchEvent(new CustomEvent("choncafe:auth", { detail: { loggedIn } }));
   }
   updateAuthButtons();
 
